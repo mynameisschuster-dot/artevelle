@@ -17,14 +17,57 @@
 <meta property="og:type" content="website">
 </head>
 <body class="home">
-<img src="wanderer.jpg" width="1559" height="2000" alt="A man seen from behind stands on a rock and looks out over a sea of fog.">
+<img class="on" src="wanderer.jpg" width="1559" height="2000" alt="A man seen from behind stands on a rock and looks out over a sea of fog.">
 <main>
 <h1>Artevelle</h1>
 <p class="lead">Learn to see art.</p>
 <!-- When the app is out: <a class="soon" href="APP STORE LINK">Get it on the App Store</a> -->
 <span class="soon">Coming soon for iPhone</span>
 <nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="imprint.html">Imprint</a></nav>
-<p class="credit">Picture: Caspar David Friedrich, “Wanderer above the Sea of Fog”, around 1818</p>
+<p class="credit"><span>Picture: Caspar David Friedrich, “Wanderer above the Sea of Fog”, around 1818</span></p>
 </main>
+<script>
+// The paintings take turns. Whoever asked their device for less motion keeps the first one.
+(function () {
+  var works = [
+    ["starry", "Vincent van Gogh, “The Starry Night”, 1889"],
+    ["wave", "Katsushika Hokusai, “The Great Wave”, around 1831"],
+    ["temeraire", "J. M. W. Turner, “The Fighting Temeraire”, 1839"],
+    ["sunrise", "Claude Monet, “Impression, Sunrise”, 1872"]
+  ];
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  var credit = document.querySelector(".credit span");
+  var main = document.querySelector("main");
+  var images = [document.querySelector("img")], texts = [credit.textContent];
+  var now = 0;
+  function load(i) {
+    if (images[i]) return images[i];
+    var image = new Image();
+    image.alt = "";
+    image.className = works[i - 1][0];
+    image.src = works[i - 1][0] + ".jpg";
+    texts[i] = "Picture: " + works[i - 1][1];
+    return images[i] = image;
+  }
+  function turn() {
+    if (calm.matches || document.hidden) return wait();
+    var next = (now + 1) % (works.length + 1), old = images[now], image = load(next);
+    image.decode().then(function () {
+      // Above the old one, which leaves once it is covered. Coming back into the page starts the zoom anew.
+      image.classList.remove("on");
+      main.before(image);
+      image.offsetWidth;
+      image.classList.add("on");
+      setTimeout(function () { old.remove(); }, 2600);
+      credit.style.opacity = 0;
+      setTimeout(function () { credit.textContent = texts[next]; credit.style.opacity = 1; }, 1000);
+      now = next;
+      wait();
+    }, wait);
+  }
+  function wait() { setTimeout(turn, 8000); }
+  wait();
+})();
+</script>
 </body>
 </html>

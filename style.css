@@ -12,7 +12,15 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 /* Home: the picture on the whole screen, the words in the middle of it */
 .home { min-height: 100vh; min-height: 100svh; display: flex; }
 /* A little larger than the screen: the edge of the canvas stays outside. From the top, so that on wide screens the man stands below the words. */
-.home img { position: fixed; left: -2%; top: -2%; width: 104%; height: 104%; object-fit: cover; object-position: 50% 0; }
+.home img { position: fixed; left: -2%; top: -2%; width: 104%; height: 104%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity 2.5s ease-in-out; }
+.home img.on { opacity: 1; }
+.home img.starry, .home img.wave, .home img.sunrise { object-position: 50% 50%; }
+.home img.temeraire { object-position: 24% 60%; }
+.home img.wave { filter: brightness(.72); }   /* bright paper: the words stay readable */
+/* A slow zoom, longer than a painting is there. */
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+@media (prefers-reduced-motion: no-preference) { .home img { animation: zoom 14s linear both; } }
+.credit span { transition: opacity 1s; }
 .home::before { content: ""; position: fixed; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(26 26 27 / .6), transparent 22%), radial-gradient(ellipse 60% 60% at 50% 45%, rgb(26 26 27 / .62), rgb(26 26 27 / .2)); }
 .home main { position: relative; z-index: 2; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 32px 24px 24px; }
 .home main::before { content: ""; flex: 1 1 0; }
