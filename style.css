@@ -11,9 +11,12 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 
 /* Home: the picture on the whole screen, the words in the middle of it */
 .home { min-height: 100vh; min-height: 100svh; display: flex; }
-/* A little larger than the screen: the edge of the canvas stays outside. From the top, so that on wide screens the man stands below the words. */
+/* A little larger than the screen: the edge of the canvas stays outside. On wide screens the man stands in the middle, his head above the words. */
 .home img { position: fixed; left: -2%; top: -2%; width: 104%; height: 104%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity 2.5s ease-in-out; }
 .home img.on { opacity: 1; }
+@media (min-aspect-ratio: 1/1) { .home img { object-position: 50% 75%; } }
+@media (min-aspect-ratio: 3/2) { .home img { object-position: 50% 50%; } }
+@media (min-aspect-ratio: 21/10) { .home img { object-position: 50% 45%; } }
 .home img.starry, .home img.wave, .home img.sunrise { object-position: 50% 50%; }
 .home img.temeraire { object-position: 24% 60%; }
 .home img.wave { filter: brightness(.72); }   /* bright paper: the words stay readable */
