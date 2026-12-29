@@ -29,7 +29,8 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .home main::before { content: ""; flex: 1 1 0; }
 .home h1 { font-size: clamp(64px, 11vw, 128px); line-height: 1; margin: 0; }
 .home .lead { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin: 12px 0 32px; }
-.soon { display: inline-block; background: #cce2f6; color: #1c1c1d; border-radius: 16px; padding: 12px 26px; }
+.store { display: inline-block; text-decoration: none; background: #cce2f6; color: #1c1c1d; border-radius: 16px; padding: 12px 26px; }
+.store:hover { background: #e3e0db; }
 .home nav { justify-content: center; margin-top: 20px; }
 .home .credit { text-wrap: balance; flex: 1 1 0; display: flex; align-items: flex-end; font-size: 16px; opacity: .85; margin: 0; padding-top: 24px; max-width: none; }
 
