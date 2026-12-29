@@ -12,26 +12,26 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 /* Home: the picture on the whole screen, the words in the middle of it */
 .home { min-height: 100vh; min-height: 100svh; display: flex; }
 /* A little larger than the screen: the edge of the canvas stays outside. On wide screens the man stands in the middle, his head above the words. */
-.home img { position: fixed; left: -2%; top: -2%; width: 104%; height: 104%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity 2.5s ease-in-out; }
-.home img.on { opacity: 1; }
-@media (min-aspect-ratio: 1/1) { .home img { object-position: 50% 75%; } }
-@media (min-aspect-ratio: 3/2) { .home img { object-position: 50% 50%; } }
-@media (min-aspect-ratio: 21/10) { .home img { object-position: 50% 45%; } }
-.home img.starry, .home img.wave, .home img.sunrise { object-position: 50% 50%; }
-.home img.temeraire { object-position: 24% 60%; }
-.home img.wave { filter: brightness(.72); }   /* bright paper: the words stay readable */
+.home > img { position: fixed; left: -2%; top: -2%; width: 104%; height: 104%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity 2.5s ease-in-out; }
+.home > img.on { opacity: 1; }
+@media (min-aspect-ratio: 1/1) { .home > img { object-position: 50% 75%; } }
+@media (min-aspect-ratio: 3/2) { .home > img { object-position: 50% 50%; } }
+@media (min-aspect-ratio: 21/10) { .home > img { object-position: 50% 45%; } }
+.home > img.starry, .home > img.wave, .home > img.sunrise { object-position: 50% 50%; }
+.home > img.temeraire { object-position: 24% 60%; }
+.home > img.wave { filter: brightness(.72); }   /* bright paper: the words stay readable */
 /* A slow zoom, longer than a painting is there. */
 @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
-@media (prefers-reduced-motion: no-preference) { .home img { animation: zoom 14s linear both; } }
+@media (prefers-reduced-motion: no-preference) { .home > img { animation: zoom 14s linear both; } }
 .credit span { transition: opacity 1s; }
 .home::before { content: ""; position: fixed; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(26 26 27 / .6), transparent 22%), radial-gradient(ellipse 60% 60% at 50% 45%, rgb(26 26 27 / .62), rgb(26 26 27 / .2)); }
 .home main { position: relative; z-index: 2; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 32px 24px 24px; }
 .home main::before { content: ""; flex: 1 1 0; }
 .home h1 { font-size: clamp(64px, 11vw, 128px); line-height: 1; margin: 0; }
 .home .lead { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin: 12px 0 32px; }
-.store { display: inline-block; text-decoration: none; background: #cce2f6; color: #1c1c1d; border-radius: 16px; padding: 12px 26px; }
-.store:hover { background: #e3e0db; }
-.home nav { justify-content: center; margin-top: 20px; }
+.store { display: block; border-radius: 10px; }
+.store img { display: block; width: 180px; height: auto; }   /* Apple's own badge: not recoloured, room around it */
+.home nav { justify-content: center; margin-top: 24px; }
 .home .credit { text-wrap: balance; flex: 1 1 0; display: flex; align-items: flex-end; font-size: 16px; opacity: .85; margin: 0; padding-top: 24px; max-width: none; }
 
 /* Texts */
